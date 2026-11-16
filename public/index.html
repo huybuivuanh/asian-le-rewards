@@ -13,6 +13,17 @@
     <!-- Safari on iPhone/iPad shows its own "Open / Get" bar for the App Store app.
          Other iOS browsers ignore it; src/components/AppStoreBanner.tsx covers those. -->
     <meta name="apple-itunes-app" content="app-id=6828595669" />
+    <!-- Android: keep the browser's install event for the "Install" bar
+         (src/components/InstallAppBanner.tsx). It can fire before the app loads. -->
+    <script>
+      if (/Android/.test(navigator.userAgent)) {
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault(); // our bar replaces Chrome's own mini popup
+          window.__installPrompt = e;
+          window.dispatchEvent(new Event("installpromptready"));
+        });
+      }
+    </script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */

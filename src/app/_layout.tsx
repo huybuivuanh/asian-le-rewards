@@ -7,6 +7,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { View } from "react-native";
 import { AppStoreBanner } from "@/components/AppStoreBanner";
+import { InstallAppBanner } from "@/components/InstallAppBanner";
 import { ForceUpdateScreen } from "@/components/ForceUpdateScreen";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { useForceUpdate } from "@/hooks/useForceUpdate";
@@ -61,8 +62,9 @@ function RootNavigator() {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* iPhone/iPad web only: points to the App Store app */}
+      {/* Web only: iPhone/iPad → App Store app; Android → install the web app */}
       <AppStoreBanner />
+      <InstallAppBanner />
 
       <Stack
         screenOptions={{
