@@ -2,7 +2,7 @@
   "expo": {
     "name": "Asian Le Rewards",
     "slug": "asian-le-rewards",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.png",
     "scheme": "asianlerewards",
@@ -51,6 +51,12 @@
         "projectId": "fd88f6fa-6047-44d2-94c6-4270964ad29e"
       }
     },
-    "owner": "buivuanhhuy"
+    "owner": "buivuanhhuy",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/fd88f6fa-6047-44d2-94c6-4270964ad29e"
+    }
   }
 }
